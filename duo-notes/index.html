@@ -8,8 +8,12 @@
 <meta property="og:title" content="Duo-Notes">
 <meta property="og:description" content="A handwritten journal for the foldable iPhone Duo. One page when closed, a two-page spread when open, and no account, no analytics and no network.">
 <meta property="og:url" content="https://apps.kostersitz.com/duo-notes/">
-<!-- TODO: og:image and twitter:image once a share image exists, e.g. https://apps.kostersitz.com/duo-notes/img/og.png -->
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://apps.kostersitz.com/duo-notes/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open Duo-Notes notebook on a green cover: a handwritten Garden plan list on the left page, and on the right an ink sketch of a coffee cup and a plant, a yellow sticky note and a photo of pink flowers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://apps.kostersitz.com/duo-notes/img/og.png">
 <title>Duo-Notes</title>
 <meta name="description" content="Duo-Notes is a handwritten journal for the foldable iPhone Duo. One page when closed, a two-page spread when open. No account, no analytics, no network.">
 <style>
@@ -67,7 +71,8 @@ section { padding-block: clamp(2.75rem, 2rem + 3.5vw, 5rem); border-top: 1px sol
 /* Hero */
 .hero { background: var(--desk); color: var(--paper); padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(2.5rem, 2rem + 2vw, 4rem); }
 .hero-art { max-width: var(--wrap); margin-inline: auto; }
-.hero-copy { display: grid; gap: 1.1rem; justify-items: start; margin-top: 1rem; }
+.hero-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(251, 246, 234, 0.08); }
+.hero-copy { display: grid; gap: 1.1rem; justify-items: start; margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
 .wordmark { font-size: var(--step-3); letter-spacing: -0.01em; }
 .tagline { font-family: var(--f-display); font-style: italic; font-size: var(--step-1); color: var(--sticky); }
 .hero-copy .lede { color: var(--paper); opacity: 0.88; }
@@ -86,6 +91,18 @@ section { padding-block: clamp(2.75rem, 2rem + 3.5vw, 5rem); border-top: 1px sol
 .page li { padding-left: 1.2rem; position: relative; }
 .page li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.5rem; height: 2px; background: var(--accent); }
 
+/* Screenshots */
+.shots { display: grid; gap: clamp(1.25rem, 3vw, 2rem); margin-top: 2rem; }
+.shots.duo-open { grid-template-columns: minmax(0, 1fr); }
+.shots.duo-closed { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; margin-inline: auto; margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.shot { display: grid; gap: 0.7rem; justify-items: center; margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); box-shadow: 0 12px 30px rgba(31, 42, 68, 0.22); }
+.shot figcaption { font-size: var(--step--1); color: var(--muted); text-align: center; }
+.phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); margin-top: 2rem; }
+.phone { display: grid; gap: 0.6rem; justify-items: center; margin: 0; }
+.phone img { width: 100%; max-width: 100%; height: auto; aspect-ratio: 559 / 1217; object-fit: cover; border-radius: 22px; border: 5px solid var(--desk); box-shadow: 0 14px 30px rgba(31, 42, 68, 0.28); display: block; }
+.phone figcaption { font-size: var(--step--1); color: var(--muted); text-align: center; }
+
 /* Requirements, support, privacy */
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .stack { display: grid; gap: 0.9rem; justify-items: start; }
@@ -103,6 +120,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-conten
   .page:nth-child(even) { border-left: 0; box-shadow: none; }
   .page:nth-child(n+2) { border-top: 1px solid var(--rule); }
 }
+@media (max-width: 860px) {
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -110,7 +130,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-conten
 <header class="hero">
   <div class="wrap">
     <div class="hero-art">
-      <!-- TODO: hero image -->
+      <img src="img/hero.jpg" width="1600" height="900" alt="An open Duo-Notes notebook on a bottle-green cover board. The left page has a handwritten Garden plan heading and a list: water the ferns, coffee beans, call Mara at nine, sketch the studio. The right page has an ink sketch of a coffee cup and a potted plant, a yellow sticky note reading Mara at nine, bring the new pots, and a photo of pink flowers.">
     </div>
     <div class="hero-copy">
       <h1 class="wordmark">Duo-Notes</h1>
@@ -185,6 +205,32 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-conten
           <li>Everything is stored on your device. iCloud is not used.</li>
         </ul>
       </article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="duo-h">
+    <p class="eyebrow">Screenshots</p>
+    <h2 id="duo-h">On the iPhone Duo</h2>
+    <div class="shots duo-open">
+      <figure class="shot"><img src="img/duo-open-02-page-palette.jpg" width="1400" height="985" alt="The open iPhone Duo showing a two-page spread: the Garden plan list on the left page, an ink sketch on the right, and the pen palette along the right edge." loading="lazy"><figcaption>Two pages, one spread</figcaption></figure>
+      <figure class="shot"><img src="img/duo-open-03-page-turn.jpg" width="1400" height="985" alt="A page caught mid-turn, folding over the spine of the open iPhone Duo." loading="lazy"><figcaption>Turning the page</figcaption></figure>
+      <figure class="shot"><img src="img/duo-open-04-sketch-items.jpg" width="1400" height="985" alt="The open spread with the yellow sticky note selected on the sketch page." loading="lazy"><figcaption>Sketch, sticky and photo</figcaption></figure>
+    </div>
+    <div class="shots duo-closed">
+      <figure class="shot"><img src="img/duo-closed-01-cover.jpg" width="560" height="815" alt="The notebook cover on the closed iPhone Duo's outer display." loading="lazy"><figcaption>Closed: the cover</figcaption></figure>
+      <figure class="shot"><img src="img/duo-closed-03-page-turn.jpg" width="560" height="815" alt="A page mid-turn on the single page of the closed iPhone Duo's outer display." loading="lazy"><figcaption>Closed: turning the page</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="any-h">
+    <p class="eyebrow">Screenshots</p>
+    <h2 id="any-h">On any iPhone</h2>
+    <div class="phones">
+      <figure class="phone"><img src="img/phone-01-cover.jpg" width="559" height="1217" alt="The closed green notebook cover with its Field Notes label." loading="lazy"><figcaption>Cover</figcaption></figure>
+      <figure class="phone"><img src="img/phone-02-page-palette.jpg" width="559" height="1217" alt="The Garden plan page with the pen palette open and a pen selected." loading="lazy"><figcaption>Pens</figcaption></figure>
+      <figure class="phone"><img src="img/phone-04-sketch-items.jpg" width="559" height="1217" alt="The sketch page with a sticky note and a photo." loading="lazy"><figcaption>Sketches and stickies</figcaption></figure>
+      <figure class="phone"><img src="img/phone-05-settings.jpg" width="559" height="1217" alt="The notebook settings sheet with paper style, page colour and cover colour." loading="lazy"><figcaption>Notebook settings</figcaption></figure>
+      <figure class="phone"><img src="img/phone-07-sketch-items-dark.jpg" width="559" height="1217" alt="The sketch page in dark appearance, with dark chrome around white paper." loading="lazy"><figcaption>Dark appearance</figcaption></figure>
     </div>
   </section>
 
