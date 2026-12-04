@@ -5,9 +5,9 @@ title: Support Policy
 
 # Support Policy
 
-**Last updated:** November 20, 2026
+**Last updated:** December 4, 2026
 
-This page explains how to get help with **Clockwork Ascent**, **NullRoute**, and **CloudAmp** from **Mike Kostersitz**.
+This page explains how to get help with **Clockwork Ascent**, **NullRoute**, **CloudAmp**, and **Duo-Notes** from **Mike Kostersitz**.
 
 ## Contact {#contact}
 
@@ -26,6 +26,7 @@ Do not send passwords, payment card numbers, Apple ID or Microsoft account crede
 - Installation and launch problems
 - Crashes and unexpected behavior
 - Saving and loading progress (Clockwork Ascent, NullRoute)
+- Using the journal, its pages, items, widget and shortcuts (Duo-Notes)
 - iCloud sync issues (Apple platforms only)
 - OneDrive sign-in and connection issues (CloudAmp)
 - Supported file formats and playback problems (CloudAmp)
@@ -71,6 +72,10 @@ We handle support requests as described in the [Privacy Policy]({{ '/privacy-pol
 ### CloudAmp
 - Available on Windows (x64 and ARM64). The app streams your music from your personal OneDrive. Sign in with your Microsoft account; if access is revoked or expires, use the Sign in button in the app to restore it.
 - Your library and playlists are backed up to a private folder in your own OneDrive, so they return when you sign in on another PC. Supported file formats are listed in the app's Help section. We cannot add support for a format outside an app update.
+
+### Duo-Notes
+- Available on iPhone (iOS 27.1 or later), designed for the foldable iPhone Duo and usable on other iPhones as a single-page journal. Your journal is stored on the device, does not sync, and is included in an iPhone backup. Deleting the app deletes it.
+- How to use the journal, add items, and reach it from the Lock Screen, Control Center, Action Button and Siri: see the [Duo-Notes Help]({{ '/duo-notes/help/' | relative_url }}) and [FAQ]({{ '/duo-notes/faq/' | relative_url }}).
 
 ## Limits
 

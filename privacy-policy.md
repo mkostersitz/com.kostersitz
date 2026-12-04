@@ -5,9 +5,9 @@ title: Privacy Policy
 
 # Privacy Policy
 
-**Last updated:** November 20, 2026
+**Last updated:** December 4, 2026
 
-This policy describes how **Mike Kostersitz** ("we", "us") handles information when you use our apps and games: **Clockwork Ascent**, **NullRoute**, and **CloudAmp** (collectively, the "Apps"). Each app's specific data practices are noted where they differ.
+This policy describes how **Mike Kostersitz** ("we", "us") handles information when you use our apps and games: **Clockwork Ascent**, **NullRoute**, **CloudAmp**, and **Duo-Notes** (collectively, the "Apps"). Each app's specific data practices are noted where they differ.
 
 ## Who is responsible
 
@@ -39,6 +39,18 @@ Mike Kostersitz is responsible for information covered by this policy. Contact u
 ### NullRoute — additional data
 
 - **Game progress and settings:** Stored locally on your device. On Apple platforms, they can optionally sync via your personal iCloud account. On Windows, they are stored locally only. We do not receive this data.
+
+### Duo-Notes — additional data {#duo-notes}
+
+Duo-Notes is a handwritten journal for iPhone. It collects no data.
+
+- **Nothing collected:** Duo-Notes has no account and no sign-in, and contains no analytics, advertising or tracking code. It does not collect or send us your name, contact details, location, usage data or any other information. Its App Store privacy answer is "Data Not Collected". The general crash-report paragraph above applies to Duo-Notes only to the extent Apple itself provides it to developers under your own device settings; the app has no crash-reporting code of its own.
+- **No network:** Duo-Notes contains no network code at all, and its build fails if any network API appears. Your journal is never uploaded, and the app does not connect to the internet.
+- **Journal storage:** Your notebooks, pages, handwriting and items are stored on your device, in the app's own container and in an App Group container (`group.com.kostersitz.duonotes`) that is shared only with Duo-Notes' own widget and intents extensions. No other app has access to it.
+- **Camera and photo library:** Duo-Notes asks for camera or photo library access only when you insert a photo into a page. Only the photo you choose is copied into the journal. It does not read the rest of your library.
+- **No iCloud:** Duo-Notes does not use iCloud and does not sync between devices. If your device backs up to iCloud or your computer, Apple may include the app's data in that backup under Apple's own terms.
+- **Deleting your data:** Deleting the app deletes all of its data.
+- **Third parties:** Duo-Notes includes no third-party SDKs and shares nothing with anyone.
 
 ### Information we do not collect
 
