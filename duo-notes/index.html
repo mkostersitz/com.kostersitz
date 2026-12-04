@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://apps.kostersitz.com/duo-notes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Duo-Notes">
+<meta property="og:description" content="A handwritten journal for the foldable iPhone Duo. One page when closed, a two-page spread when open, and no account, no analytics and no network.">
+<meta property="og:url" content="https://apps.kostersitz.com/duo-notes/">
+<!-- TODO: og:image and twitter:image once a share image exists, e.g. https://apps.kostersitz.com/duo-notes/img/og.png -->
+<meta name="twitter:card" content="summary">
+<title>Duo-Notes</title>
+<meta name="description" content="Duo-Notes is a handwritten journal for the foldable iPhone Duo. One page when closed, a two-page spread when open. No account, no analytics, no network.">
+<style>
+/* Layout: one open notebook. The page reads like the app's own spread, warm paper with ink-blue type,
+   sections laid out as pages with a fold down the middle on wide screens. Single light theme, no external resources. */
+:root {
+  --desk: #2b2724;
+  --paper: #fbf6ea;
+  --paper-2: #f3ebd9;
+  --ink: #1f2a44;
+  --ink-soft: #4a5470;
+  --muted: #6d6a60;
+  --rule: rgba(31, 42, 68, 0.16);
+  --sticky: #f6d96b;
+  --accent: #b5452f;
+
+  --f-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --f-body: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+  --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1.02rem, 0.97rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  --step-3: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem);
+
+  --wrap: 1040px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--desk); }
+body { margin: 0; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.12; }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+section { padding-block: clamp(2.75rem, 2rem + 3.5vw, 5rem); border-top: 1px solid var(--rule); }
+.lede { max-width: 62ch; color: var(--ink-soft); }
+
+/* Hero */
+.hero { background: var(--desk); color: var(--paper); padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(2.5rem, 2rem + 2vw, 4rem); }
+.hero-art { max-width: var(--wrap); margin-inline: auto; }
+.hero-copy { display: grid; gap: 1.1rem; justify-items: start; margin-top: 1rem; }
+.wordmark { font-size: var(--step-3); letter-spacing: -0.01em; }
+.tagline { font-family: var(--f-display); font-style: italic; font-size: var(--step-1); color: var(--sticky); }
+.hero-copy .lede { color: var(--paper); opacity: 0.88; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.4rem; }
+.badge { display: inline-flex; align-items: center; padding: 0.65rem 1.1rem; border: 1px solid rgba(251, 246, 234, 0.55); border-radius: 999px; font-weight: 600; }
+.chip { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--desk); background: var(--sticky); padding: 0.5rem 0.8rem; border-radius: 6px; }
+.platforms { font-size: var(--step--1); opacity: 0.75; }
+
+/* Spread: two pages with a fold down the middle on wide screens */
+.spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 2rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); overflow: hidden; }
+.page { padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); display: grid; gap: 0.6rem; align-content: start; }
+.page:nth-child(even) { border-left: 1px solid var(--rule); box-shadow: inset 14px 0 18px -16px rgba(31, 42, 68, 0.35); }
+.page:nth-child(n+3) { border-top: 1px solid var(--rule); }
+.page p, .page li { color: var(--ink-soft); }
+.page ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+.page li { padding-left: 1.2rem; position: relative; }
+.page li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.5rem; height: 2px; background: var(--accent); }
+
+/* Requirements, support, privacy */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.stack { display: grid; gap: 0.9rem; justify-items: start; }
+.stack p { color: var(--ink-soft); }
+dl.req { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.4rem 1.25rem; margin: 0; }
+dl.req dt { font-weight: 700; }
+dl.req dd { margin: 0; color: var(--ink-soft); }
+
+footer { background: var(--desk); color: var(--paper); padding-block: 2rem 2.5rem; font-size: var(--step--1); }
+footer a { color: var(--sticky); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .spread, .cols { grid-template-columns: minmax(0, 1fr); }
+  .page:nth-child(even) { border-left: 0; box-shadow: none; }
+  .page:nth-child(n+2) { border-top: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-art">
+      <!-- TODO: hero image -->
+    </div>
+    <div class="hero-copy">
+      <h1 class="wordmark">Duo-Notes</h1>
+      <p class="tagline">Open it, and your pages are waiting.</p>
+      <p class="lede">A handwritten journal for the foldable iPhone Duo. Closed, it is one page. Open, it is a two-page spread with the fold as the spine. It opens on the last page you wrote.</p>
+      <div class="cta-row">
+        <span class="badge">Coming to the App Store</span>
+        <!-- TODO: App Store badge and link once the app is live (replace the "Coming to the App Store" badge above) -->
+        <span class="chip">No account · No analytics · No network</span>
+      </div>
+      <p class="platforms">iPhone · iOS 27.1 or later</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="what-h">
+    <p class="eyebrow">What it is</p>
+    <h2 id="what-h">An ink-first journal that lives on your phone</h2>
+    <p class="lede" style="margin-top:1rem">Duo-Notes is a handwritten journal for the foldable iPhone Duo. You write on the page, turn it by dragging the corner, and add stickies, photos and other items alongside your ink. Your journal stays on your device.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="features-h">
+    <p class="eyebrow">Features</p>
+    <h2 id="features-h">Six things worth knowing</h2>
+    <div class="spread">
+      <article class="page">
+        <h3>Made for the fold</h3>
+        <ul>
+          <li>Closed, the journal is one page. Open, it is a two-page spread with the fold as the spine.</li>
+          <li>It opens on the last page you wrote.</li>
+          <li>Turn a page by dragging its corner.</li>
+        </ul>
+      </article>
+      <article class="page">
+        <h3>Paper</h3>
+        <ul>
+          <li>Plain, ruled, dotted or grid paper.</li>
+          <li>Page and cover colours for each notebook.</li>
+        </ul>
+      </article>
+      <article class="page">
+        <h3>Items on the page</h3>
+        <ul>
+          <li>Sticky notes: press and hold on empty paper.</li>
+          <li>Photos from your library or the camera.</li>
+          <li>Pasted clipboard text and images, and 3D objects.</li>
+          <li>Handwriting on an item travels with it.</li>
+        </ul>
+      </article>
+      <article class="page">
+        <h3>One gesture away</h3>
+        <ul>
+          <li>A Lock Screen widget and a Control Center control.</li>
+          <li>The Action Button, Siri and Shortcuts (“Open my journal”, “New page”).</li>
+          <li>A Live Activity on the Lock Screen while you write, also mirrored in your Apple Watch’s Smart Stack.</li>
+        </ul>
+      </article>
+      <article class="page">
+        <h3>Notebooks and search</h3>
+        <ul>
+          <li>The Start drawer holds your notebooks and page thumbnails.</li>
+          <li>Search covers notebook names, page names and the text on sticky notes.</li>
+          <li>The Inbox keeps recent clipboard text and captures until you place them.</li>
+        </ul>
+      </article>
+      <article class="page">
+        <h3>Private by design</h3>
+        <ul>
+          <li>No account, no sign-in, no analytics and no advertising.</li>
+          <li>No network code at all. The build fails if any network API appears.</li>
+          <li>Everything is stored on your device. iCloud is not used.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="req-h">
+    <div class="cols">
+      <div class="stack">
+        <p class="eyebrow">Requirements</p>
+        <h2 id="req-h">Made for the iPhone Duo</h2>
+        <p>Duo-Notes is for iPhone only. It is designed for the foldable iPhone Duo and also works on other iPhones as a single-page journal.</p>
+      </div>
+      <dl class="req">
+        <dt>Device</dt><dd>iPhone</dd>
+        <dt>Software</dt><dd>iOS 27.1 or later</dd>
+        <dt>Best on</dt><dd>iPhone Duo (two-page spread)</dd>
+        <dt>Other iPhones</dt><dd>Single-page journal</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="support-h">
+    <div class="cols">
+      <div class="stack">
+        <p class="eyebrow">Support</p>
+        <h2 id="support-h">Questions? Write to us</h2>
+        <p>Email <a href="mailto:support@kostersitz.com">support@kostersitz.com</a> with “Duo-Notes” in the subject. Replies typically take 2 to 5 business days. See the <a href="/support-policy/">support policy</a> for what to include, and the <a href="/duo-notes/faq/">FAQ</a> for quick answers.</p>
+      </div>
+      <div class="stack" id="privacy">
+        <p class="eyebrow">Privacy</p>
+        <h2>Nothing is collected</h2>
+        <p>Duo-Notes has no account, no analytics, no advertising and no network code, and your journal never leaves your device. Read the full details in the <a href="/privacy-policy/#duo-notes">Duo-Notes section of the privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mike Kostersitz. Duo-Notes for iPhone.</span>
+    <span class="links"><a href="/duo-notes/help/">Help</a> · <a href="/duo-notes/faq/">FAQ</a> · <a href="/support-policy/">Support</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/">All apps</a></span>
+  </div>
+</footer>
+</body>
+</html>

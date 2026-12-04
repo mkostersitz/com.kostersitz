@@ -5,9 +5,9 @@ title: Data Handling Policy
 
 # Data Handling Policy
 
-**Last updated:** November 20, 2026
+**Last updated:** December 4, 2026
 
-This page describes, in practical terms, what data **Mike Kostersitz** handles for **Clockwork Ascent**, **NullRoute**, and **CloudAmp**, where it goes, and how it is managed. For user-facing privacy information, see the [Privacy Policy]({{ '/privacy-policy/' | relative_url }}).
+This page describes, in practical terms, what data **Mike Kostersitz** handles for **Clockwork Ascent**, **NullRoute**, **CloudAmp**, and **Duo-Notes**, where it goes, and how it is managed. For user-facing privacy information, see the [Privacy Policy]({{ '/privacy-policy/' | relative_url }}).
 
 ## Data inventory
 
@@ -33,6 +33,15 @@ This page describes, in practical terms, what data **Mike Kostersitz** handles f
 |------|--------|---------|---------------------|
 | Game progress and settings | User gameplay | Save and restore progress | Stored locally on the device only; not synced via iCloud; may be included in the user's own device backups |
 | Record of owned products | Apple (StoreKit) | Unlock purchased chapters offline | Stored locally on the device; purchases themselves are processed by Apple |
+
+### Duo-Notes (additional)
+
+| Data | Source | Purpose | Required or optional |
+|------|--------|---------|---------------------|
+| Notebooks, pages, handwriting, sticky notes and inserted items | User actions in app | Keep and show your journal | Stored on the device only, in the app's container and an App Group container shared only with its own widget and intents extensions; not synced, no iCloud; may be included in the user's own device backups |
+| Photos you insert | Photo library or camera, only when you insert a photo | Place the chosen photo on a page | Optional — only the chosen photo is copied into the journal |
+
+Duo-Notes contains no network code and sends no data to us or anyone else.
 
 ### NullRoute (additional)
 
