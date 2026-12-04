@@ -14,7 +14,7 @@ Find policy information and support for the games and apps published by **Mike K
 | [Clockwork Ascent]({{ '/clockwork-ascent/' | relative_url }}) | Game | iOS, iPadOS, macOS |
 | [NullRoute](#) | Game | iOS, iPadOS, macOS |
 | [CloudAmp]({{ '/cloudamp/' | relative_url }}) | Music player | Windows |
-| [Duo-Notes]({{ '/duo-notes/' | relative_url }}) | Handwritten journal | iPhone (coming to the App Store) |
+| [Duo-Notes]({{ '/duo-notes/' | relative_url }}) | Handwritten journal | iPhone ([pre-order on the App Store](https://apps.apple.com/us/app/duo-notes/id6836148312), launches December 23, 2026) |
 
 Platform availability may vary by version. Check individual store listings for the most current information.
 
